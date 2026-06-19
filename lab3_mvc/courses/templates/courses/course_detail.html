@@ -1,0 +1,16 @@
+{% extends "courses/base.html" %}
+{% block content %}
+<h1>{{ course.title }}</h1>
+<p><strong>Instructor:</strong> {{ course.instructor }}</p>
+<p><strong>Category:</strong> {{ course.category.name }}</p>
+<p><strong>Year:</strong> {{ course.year }} | <strong>Semester:</strong> {{ course.semester }}</p>
+<p><strong>Description:</strong> {{ course.description }}</p>
+
+{% if user.is_authenticated %}
+    <hr>
+    <a href="{% url 'course_edit' course.pk %}">Edit Course</a> | 
+    <a href="{% url 'course_delete' course.pk %}" style="color: red;">Delete Course</a>
+{% endif %}
+<br><br>
+<a href="{% url 'course_list' %}">Back to List</a>
+{% endblock %}
